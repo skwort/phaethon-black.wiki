@@ -53,6 +53,24 @@ The DIKW (Data-Information-Knowledge-Wisdom) pyramid for this project can be str
 
 ## Key Performance Indicators
 
+Broadly, the project has been chunked into four sections, SDR ADSB processing on the dongle/pi (Flynn), data structures and system control on the nrf52840dk (Sam), location sensor integration for azimuth/range selection (Sam), and data actualisation/visualisation on the M5core2 display/PC interface (Flynn and Sam). Subsequently, the following KPI's can be attained:
+
+1. **System Performance** The system should be able to track and visualise transponder data of aircraft in selected directional window in real time.
+
+2. **User Interface and Experience** The visual display of transponder information should refresh at once per second. The user interface options (ie iterate button) should be actioned in at least 50ms. 
+
+3. **Sensor 'Sky-Selection' Accuracy** The use of magnetometer and GPS sensing modules will enable accurate detection of transponder enabled aircraft in a given sector defined by sensors. This will be accurate to XY DEGREES!
+
+4. **Connectivity and Communication** The system should reliably connect and communicate in the vicinity of a WiFI network, utilising MQTT networking protocol between the nrf and the interfacing/visualisation devices (pc and m5core2). If this is unreliable, a more reliable networking protocol such as bluetooth should be utilised.
+
+5. **Deployability and Scaleability** The system is easily deployable via clear user instruction documentation along with intuitive protocol between relevant hardware. Moreover, it should be outlined how this system can be scaled up to a larger statewide/nationwide tracking scale (ie. MQTT networking for Brisbane airport and Sydney Airport regions, etc.)
+
+
+
+- [ ] **Bluetooth Reliability**: 
+- [ ] **Data Throughput**: The system should support a data throughput rate sufficient to handle Q data points per unit time without loss.
+
+
 ## Project Limitations
 
 Several constraints should be taken into account:
