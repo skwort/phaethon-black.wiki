@@ -1,4 +1,4 @@
-# Project Homepage: ADS-B Aircraft Transponder Tracking - PHAETHON-BLACK
+# Project Homepage: ADS-B Aircraft Transponder Tracking (PHAETHON-BLACK)
 
 ## Introduction
 
