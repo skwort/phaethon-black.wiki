@@ -66,11 +66,6 @@ Broadly, the project has been chunked into four sections, SDR ADSB processing on
 5. **Deployability and Scaleability** The system is easily deployable via clear user instruction documentation along with intuitive protocol between relevant hardware. Moreover, it should be outlined how this system can be scaled up to a larger statewide/nationwide tracking scale (ie. MQTT networking for Brisbane airport and Sydney Airport regions, etc.)
 
 
-
-- [ ] **Bluetooth Reliability**: 
-- [ ] **Data Throughput**: The system should support a data throughput rate sufficient to handle Q data points per unit time without loss.
-
-
 ## Project Limitations
 
 Several constraints should be taken into account:
@@ -79,9 +74,9 @@ Several constraints should be taken into account:
 
 2. **Sensor Range**: GPS/magnetometer sensor range and accuracy limitations could affect the precision of the aircraft location data.
 
-3. **Display Resolution**: The resolution of the display device may limit the detail in which the transponder data can be visualized.
+3. **Display Resolution**: The resolution and size of the display device may limit the detail in which the transponder data can be visualized. Hence, a PC display can potentially complement the m5core2 display. 
 
-4. **Connectivity**: Reliance on stable Bluetooth/Wi-Fi/Ethernet connections for data transmission between components.
+4. **Connectivity**: Reliance on internet connectivity for the MQTT networking could hinder the scaleability potential of the project - other networking protocols can potentially be explored. 
 
 
 ---
