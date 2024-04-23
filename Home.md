@@ -7,7 +7,7 @@ This project aims to create a system that can track and display ADS-B transponde
 ## Team Members
 
 ## Repo Structure
-'''
+```
 phaethon-black
 ├── pi
 │ ├── [sub-folder or file]
@@ -24,5 +24,5 @@ phaethon-black
 └── thingy52
 ├── [sub-folder or file]
 └── [sub-folder or file]
-'''
+```
 
