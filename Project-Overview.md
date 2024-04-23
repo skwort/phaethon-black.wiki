@@ -43,7 +43,7 @@ The DIKW (Data-Information-Knowledge-Wisdom) pyramid for this project can be str
 
 3. **Knowledge**:
    - Correlations between aircraft movements and identifiers.
-   - Filtering and categorization of aircraft based on mote heading
+   - Filtering and categorization of aircraft based on mote heading and base location.
    - Trends and insights derived from aggregated data.
 
 4. **Wisdom**:
