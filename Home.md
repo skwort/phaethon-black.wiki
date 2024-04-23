@@ -6,14 +6,16 @@ This project aims to create a system that can track and display ADS-B transponde
 
 ## Team Members
 
-1. ** Sam Kwort **
+1. **Sam Kwort**
 Sam will be utilising Zephyr enabled nrf52840DK to control the system of the project, including processing ADSB packets and networking the relevant data, along with interfacing sensors for specific regional tracking.
+
 ![samGitimage](https://github.com/skwort/phaethon-black/assets/125840688/79657e90-cd46-4919-b8d5-f6325d4445ae)
 
 
 
-2. ** Flynn Kelly **
+2. **Flynn Kelly**
 Flynn will be utilising Raspberry Pi and M5core2 to first parse ADSB packets via RTL-SDR and then visualising networked data.
+
 ![000001450018_A_24](https://github.com/skwort/phaethon-black/assets/125840688/ce678966-4f51-4bf9-b6fe-3a9772285796)
 
 
