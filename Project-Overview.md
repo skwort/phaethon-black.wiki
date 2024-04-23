@@ -4,25 +4,22 @@ This project is designed to harness SDR to track and visualize the ADS-B transpo
 
 ## Equipment
 
-The project utilizes a variety of equipment for the tracking and display of ADS-B transponder signals:
+The project utilizes a variety of equipment for the tracking and display of ADS-B transponder signals, the control flow between these hardware modules is visualised in the Project Diagrams page:
 
-- **SDR Units**:
-  - RTL-SDR (USB 2.0 TV Receiver DAB FM RTL2832U R828D SDR RTL A300U)
-  - Lime SDR Mini
+**SDR and ADSB Processing Units**:
+  - RTL-SDR (USB2.0 R828D Blue Dongle or any dongle utilising RTL2832 protocol)
+  - RaspberryPi v4: implements GNU software for appropriate ADSB channel selection
 
-- **Localization and Directional Tools**:
-  - GPS sensors
-  - Magnetometer sensors
+**Localization and Directional Tools**:
+  - GPS sensor - MODEL
+  - Magnetometer - MODEL
 
-- **Computing and Communication Platforms**:
-  - Embedded Linux board (e.g., Raspberry Pi)
-  - NRF52840 DK board for Bluetooth connectivity
+**Computing Platforms**:
+  - NRF52840 DK board for sector processing and MQTT networking
 
-- **Display Devices**:
-  - Mobile device (e.g., tablet or M5 stack core 2 board)
-  - VGA monitor
-
-For a detailed list of project equipment, refer to [Equipment Details](Equipment-Details.md).
+**Display Devices**:
+  - M5Core2 Module
+  - PC Device
 
 ## DKIW Pyramid
 The DIKW (Data-Information-Knowledge-Wisdom) pyramid for this project can be structured as follows:
