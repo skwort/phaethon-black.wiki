@@ -7,4 +7,22 @@ This project aims to create a system that can track and display ADS-B transponde
 ## Team Members
 
 ## Repo Structure
+'''
+phaethon-black
+├── pi
+│ ├── [sub-folder or file]
+│ └── [sub-folder or file]
+├── pc
+│ ├── [sub-folder or file]
+│ └── [sub-folder or file]
+├── nrf52840dk
+│ ├── [sub-folder or file]
+│ └── [sub-folder or file]
+├── m5core
+│ ├── [sub-folder or file]
+│ └── [sub-folder or file]
+└── thingy52
+├── [sub-folder or file]
+└── [sub-folder or file]
+'''
 
