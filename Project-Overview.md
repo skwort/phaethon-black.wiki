@@ -24,6 +24,33 @@ The project utilizes a variety of equipment for the tracking and display of ADS-
 
 For a detailed list of project equipment, refer to [Equipment Details](Equipment-Details.md).
 
+## DKIW Pyramid
+The DIKW (Data-Information-Knowledge-Wisdom) pyramid for this project can be structured as follows:
+1. **Data**: 
+   - Raw ADS-B transponder signals received by the SDR.
+   - Timestamps of aircraft signals.
+   - Geographic coordinates and altitude of aircraft.
+   - Mote accelerometer data.
+   - Mote magnetometer data.
+   - Base GPS data.
+
+2. **Information**:
+   - Processed and formatted transponder signals.
+   - Aircraft identification codes extracted from signals.
+   - Real-time aircraft positions and trajectories.
+   - Calculated heading of mote.
+   - Localisation of base.
+
+3. **Knowledge**:
+   - Correlations between aircraft movements and identifiers.
+   - Filtering and categorization of aircraft based on mote heading
+   - Trends and insights derived from aggregated data.
+
+4. **Wisdom**:
+   - Predictive flight path capabilities based on historical data.
+   - Decision-making for air traffic monitoring and safety.
+   - Optimization of airspace usage and navigation strategies.
+
 ## Key Performance Indicators
 
 ## Project Limitations
