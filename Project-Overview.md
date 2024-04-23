@@ -24,6 +24,8 @@ The project utilizes a variety of equipment for the tracking and display of ADS-
 
 For a detailed list of project equipment, refer to [Equipment Details](Equipment-Details.md).
 
+## Key Performance Indicators
+
 ## Project Limitations
 
 Several constraints should be taken into account:
