@@ -6,6 +6,7 @@ The figure below shoes a basic hardware system overview.
 ## Message Protocol Diagram
 The figure below shows the current messaging sequence utilised by the project.
 
-![Message Protocol Diagram](https://github.com/skwort/phaethon-black/assets/38467760/00cd9bb1-3eb4-4f45-a292-d874510bf92c)
+![Message Protocol Diagram](https://github.com/skwort/phaethon-black/assets/38467760/c0c7ec01-27a8-4014-b274-1515c8112a45)
+
 
 ## System Flow Charts
