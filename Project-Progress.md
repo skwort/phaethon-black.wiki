@@ -14,3 +14,5 @@ To determine the sky patch we can use the MPU9250 sensor (IMU) located on the Th
 is 9DOF and can be used to accurately determine a heading. [This repo](https://github.com/kriswiner/MPU9250)
 is details a method for a low overhead sensor fusion algorithm for generating pitch, roll, and yaw, using
 the MPU data. I can probably port this to Zephyr and transmit the pitch roll and yaw using iBeacon packets.
+
+I written a basic test program which reads values from the MPU9250.
