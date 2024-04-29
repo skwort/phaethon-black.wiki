@@ -11,11 +11,11 @@ The project utilizes a variety of equipment for the tracking and display of ADS-
   - RaspberryPi v4: implements GNU software for appropriate ADSB channel selection
 
 **Localization and Directional Tools**:
-  - GPS sensor - MODEL
-  - Magnetometer - MODEL
+  - GPS sensor - 
+  - IMU - Thingy52 MPU9250
 
 **Computing Platforms**:
-  - NRF52840 DK board for sector processing and MQTT networking
+  - NRF52840 DK board for 
 
 **Display Devices**:
   - M5Core2 Module
