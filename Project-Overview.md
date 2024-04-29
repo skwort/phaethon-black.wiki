@@ -11,7 +11,7 @@ The project utilizes a variety of equipment for the tracking and display of ADS-
   - RaspberryPi v4: implements GNU software for appropriate ADSB channel selection
 
 **Localization and Directional Tools**:
-  - GPS sensor - 
+  - GPS sensor - unsure
   - IMU - Thingy52 MPU9250
 
 **Computing Platforms**:
@@ -21,7 +21,19 @@ The project utilizes a variety of equipment for the tracking and display of ADS-
   - M5Core2 Module
   - PC Device
 
-## DKIW Pyramid
+## Sensor Integration
+Sensors are to be used as follows:
+- GPS sensor connected to NRF52840DK for getting base position data
+- IMU data from Thingy52 used to determine sky patch
+- RTL-SDR connected to RPi to receive ADS-B packets.
+- GPS sensor and fused IMU data used to filter packets based on positions and sky-patch
+- M5core2 displays filtered ADS-B packet data
+
+## Algorithm Schemes
+- Sensor fusion of IMU data using Madgwick filter.
+
+
+# DKIW Pyramid
 The DIKW (Data-Information-Knowledge-Wisdom) pyramid for this project can be structured as follows:
 1. **Data**: 
    - Raw ADS-B transponder signals received by the SDR.
@@ -48,7 +60,7 @@ The DIKW (Data-Information-Knowledge-Wisdom) pyramid for this project can be str
    - Decision-making for air traffic monitoring and safety.
    - Optimization of airspace usage and navigation strategies.
 
-## Key Performance Indicators
+# Key Performance Indicators
 
 Broadly, the project has been chunked into four sections, SDR ADSB processing on the dongle/pi (Flynn), data structures and system control on the nrf52840dk (Sam), location sensor integration for azimuth/range selection (Sam), and data actualisation/visualisation on the M5core2 display/PC interface (Flynn and Sam). Subsequently, the following KPI's can be attained:
 
