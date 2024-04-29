@@ -30,4 +30,19 @@ the current axes orientations.
 Sensor fusion is achieved using a Madgwick filter. The implementation was adapted from [Kriswiner's MPU9250 driver][1].
 The magnetometer can also be calibrated on the fly to mitigate soft and hard iron distortions.
 
+
+## 29/04/2024
+### Thingy52 and NRF52840DK Link (Sam)
+Did a preliminary investigation into maintaining a BLE connection between the Thing52 and NRF52840DK. I don't
+want to use a Beacon for this project, so I've been investigating GATT peripheral as a method for streaming near
+real-time from the Thingy52 to the NRF52840DK. It will probably work; the only issue might be establishing the
+connection, which might require console access to both the devices. Ideally, I can disable authentication on
+the Thingy52 end. This [Zephyr sample][2] is a good GATT reference.
+
+I can define an IMU service and have a characteristic for each pitch, roll, and yaw. I haven't investigated
+how to handle receiving data on the Central end yet.
+
+
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
+[2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
