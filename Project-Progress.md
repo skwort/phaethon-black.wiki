@@ -45,6 +45,6 @@ how to handle receiving data on the Central end yet.
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 
-## 29/04/2024
 ### Setup of RTL-SDR Software on Pi and dump1090 Library (Flynn)
+
 Configured RPi3 with bullseye image(32bit) and proceded to sample ADS-B signals through antenna - unable to capture RSSI signals with RPi3 only RPi4 so will need to Kalman filter the latitude and longitude?
