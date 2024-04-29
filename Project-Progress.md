@@ -48,3 +48,8 @@ how to handle receiving data on the Central end yet.
 ### Setup of RTL-SDR Software on Pi and dump1090 Library (Flynn)
 
 Configured RPi3 with bullseye image(32bit) and proceded to sample ADS-B signals through antenna - unable to capture RSSI signals with RPi3 only RPi4 so will need to Kalman filter the latitude and longitude? In the version of dump1090 - https://github.com/antirez/dump1090, the following data will need to be / can be sent to local server / protobuffed - HEX ID, flight #, altitude, speed, lat/lon
+
+## 30/04/2024
+### Thingy52 and NRF52840DK Link (Sam)
+I have setup a link using the iBeacon protocol between the Thingy52 and NRF52840DK. Pitch, roll and yaw values are now available
+on the base node. The next steps involve interfacing with a GPS sensor and receiving ADS-B packets for the RPi.
