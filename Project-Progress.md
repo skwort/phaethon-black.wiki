@@ -47,4 +47,4 @@ how to handle receiving data on the Central end yet.
 
 ### Setup of RTL-SDR Software on Pi and dump1090 Library (Flynn)
 
-Configured RPi3 with bullseye image(32bit) and proceded to sample ADS-B signals through antenna - unable to capture RSSI signals with RPi3 only RPi4 so will need to Kalman filter the latitude and longitude?
+Configured RPi3 with bullseye image(32bit) and proceded to sample ADS-B signals through antenna - unable to capture RSSI signals with RPi3 only RPi4 so will need to Kalman filter the latitude and longitude? In the version of dump1090 - https://github.com/antirez/dump1090, the following data will need to be / can be sent to local server / protobuffed - HEX ID, flight #, altitude, speed, lat/lon
