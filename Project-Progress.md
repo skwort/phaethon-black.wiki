@@ -42,9 +42,6 @@ the Thingy52 end. This [Zephyr sample][2] is a good GATT reference.
 I can define an IMU service and have a characteristic for each pitch, roll, and yaw. I haven't investigated
 how to handle receiving data on the Central end yet.
 
-[1]:https://github.com/kriswiner/MPU9250/tree/master
-[2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
-
 ### Setup of RTL-SDR Software on Pi and dump1090 Library (Flynn)
 
 Configured RPi3 with bullseye image(32bit) and proceded to sample ADS-B signals through antenna - unable to capture RSSI signals with RPi3 only RPi4 so will need to Kalman filter the latitude and longitude? In the version of dump1090 - https://github.com/antirez/dump1090, the following data will need to be / can be sent to local server / protobuffed - HEX ID, flight #, altitude, speed, lat/lon
@@ -53,3 +50,11 @@ Configured RPi3 with bullseye image(32bit) and proceded to sample ADS-B signals 
 ### Thingy52 and NRF52840DK Link (Sam)
 I have setup a link using the iBeacon protocol between the Thingy52 and NRF52840DK. Pitch, roll and yaw values are now available
 on the base node. The next steps involve interfacing with a GPS sensor and receiving ADS-B packets for the RPi.
+
+### GPS Research (Sam)
+We received a GPS module (Sparkfun Titan X1 GNSS). Zephyr has some support for GNSS systems, but not the supplied board. The Sparkfun board wraps the GNSS interface with I2C, so we will need to write a custom interface for interacting with the device. Ideally we can integrate it with the GNSS driver provided by Zephyr but this may not be feasible. The Adafruit driver is [here][3].
+
+
+[1]:https://github.com/kriswiner/MPU9250/tree/master
+[2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
+[3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
