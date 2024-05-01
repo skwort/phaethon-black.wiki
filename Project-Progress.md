@@ -59,6 +59,10 @@ We received a GPS module (Sparkfun Titan X1 GNSS). Zephyr has some support for G
 We had the practical today and Matt discussed some technologies that could make the implementation of the NRFDK interface more interesting.
 Specifcally, WebUSB seems like a great candidate technology to use for the PC visualisation, rather than a bespoke GUI. I can write a basic web-server that leverages WebUSB to interface with the NRFDK board via UART. Data can be `protobuf` encoded as before. WebBluetooth could also be used to interface with the M5Core2. I think this a good opportunity to try out something new, rather than the PySerial/Qt6 stack I'm used to. Zephyr has WebUSB example [here][4].
 
+## 02/05/2024
+### SSH Creation and Git Repo Access on RPi3 (Flynn)
+Was able to setup SSH link to pi enabling remote access and sampling of the RTL-SDR, can also now push to the git appropriately.
+
 
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
