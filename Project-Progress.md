@@ -54,7 +54,14 @@ on the base node. The next steps involve interfacing with a GPS sensor and recei
 ### GPS Research (Sam)
 We received a GPS module (Sparkfun Titan X1 GNSS). Zephyr has some support for GNSS systems, but not the supplied board. The Sparkfun board wraps the GNSS interface with I2C, so we will need to write a custom interface for interacting with the device. Ideally we can integrate it with the GNSS driver provided by Zephyr but this may not be feasible. The Adafruit driver is [here][3].
 
+## 31/04/2024
+### PC Visualisation and Data Transfer (Sam)
+We had the practical today and Matt discussed some technologies that could make the implementation of the NRFDK interface more interesting.
+Specifcally, WebUSB seems like a great candidate technology to use for the PC visualisation, rather than a bespoke GUI. I can write a basic web-server that leverages WebUSB to interface with the NRFDK board via UART. Data can be `protobuf` encoded as before. WebBluetooth could also be used to interface with the M5Core2. I think this a good opportunity to try out something new, rather than the PySerial/Qt6 stack I'm used to. Zephyr has WebUSB example [here][4].
+
+
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
+[4]:https://docs.zephyrproject.org/latest/samples/subsys/usb/webusb/README.html
