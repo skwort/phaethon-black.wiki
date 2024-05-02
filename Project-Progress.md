@@ -63,7 +63,23 @@ Specifcally, WebUSB seems like a great candidate technology to use for the PC vi
 ### SSH Creation and Git Repo Access on RPi3 (Flynn)
 Was able to setup SSH link to pi enabling remote access and sampling of the RTL-SDR, can also now push to the git appropriately.
 
+### RTL-SDR Data Investigation (Sam)
+Did a small investigation into dump1090 to figure out how we can pull out data and push it to the NRFDK. When run in `--net` mode, dump1090 exposes a web-server at `localhost:8080`. The data used to render the web-page is available in a JSON format at `localhost:8080/data.json. A sample is:
+```
+[
+{"hex":"7c7aa6", "flight":"VOZ333  ", "lat":-27.447418, "lon":153.327631, "altitude":9125, "track":2, "speed":297},
+{"hex":"7c5984", "flight":"RXA367  ", "lat":-27.579780, "lon":153.125434, "altitude":9950, "track":200, "speed":285}
+]
+```
 
+With these insights, the process for passing data to the NRFDK is quite simple; write a small python program which;
+1. forks and execs a child process of `dump1090 --net`
+2. main process periodically (50ms?) queries server for JSON data
+3. main process encodes JSON data into protobuf format and sends to NRFDK via UART.
+
+### Thingy52 and NRF52840 Link (Sam)
+My current link uses extended advertising with one beacon for each pitch roll and yaw. I don't like this because it causes mismatched readings
+and BLE processing overhead. My plan is to migrate to a single beacon and implement a proprietary protocol based on the iBeacon protocol. My plan is to merge the last few bytes of the UUID with the Major and Minor bytes into a single data section. This means all pitch, roll and yaw values are sent in a single packet. I can also include a sequence number to prevent sequencing issues.
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
