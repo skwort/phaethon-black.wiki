@@ -64,7 +64,7 @@ Specifcally, WebUSB seems like a great candidate technology to use for the PC vi
 Was able to setup SSH link to pi enabling remote access and sampling of the RTL-SDR, can also now push to the git appropriately.
 
 ### RTL-SDR Data Investigation (Sam)
-Did a small investigation into dump1090 to figure out how we can pull out data and push it to the NRFDK. When run in `--net` mode, dump1090 exposes a web-server at `localhost:8080`. The data used to render the web-page is available in a JSON format at `localhost:8080/data.json. A sample is:
+Did a small investigation into dump1090 to figure out how we can pull out data and push it to the NRFDK. When run in `--net` mode, `dump1090` exposes a web-server at `localhost:8080`. The data used to render the web-page is available in a JSON format at `localhost:8080/data.json`. A sample is:
 ```
 [
 {"hex":"7c7aa6", "flight":"VOZ333  ", "lat":-27.447418, "lon":153.327631, "altitude":9125, "track":2, "speed":297},
