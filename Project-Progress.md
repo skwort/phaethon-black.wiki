@@ -81,6 +81,28 @@ With these insights, the process for passing data to the NRFDK is quite simple; 
 My current link uses extended advertising with one beacon for each pitch roll and yaw. I don't like this because it causes mismatched readings
 and BLE processing overhead. My plan is to migrate to a single beacon and implement a proprietary protocol based on the iBeacon protocol. My plan is to merge the last few bytes of the UUID with the Major and Minor bytes into a single data section. This means all pitch, roll and yaw values are sent in a single packet. I can also include a sequence number to prevent sequencing issues.
 
+## 04/05/2024
+### Thingy52 and NRF52840 Link (Sam)
+Today I refactored the BLE link to support two modes: EXT and STD. The EXT link is the previous implementation which uses
+extended advertising, i.e. one beacon per pitch roll and yaw. The STD link uses a single beacon for all the data. Mode
+selection is acheived using `#defines`.
+
+To achieve the STD link I modified the iBeacon format, merging the last few bytes of the UUID with the Major and Minor bytes
+into a single data section, 14 bytes long. The first two bytes represent a sequence number (currently unused) and remaining
+bytes are used for pitch, roll and yaw (4 byte floats). The STD link is better as it ensures IMU data is correctly timed.
+
+I also finally added the code for the NRF52840DK receiver. It supports both the STD and EXT methods.
+
+### ADSB Reader (Sam)
+I implemented a basic ADS-B packet reader using the RTL-SDR and dump1090 in Python. I based my implementaion on the notes I
+described two days ago:
+1. main process and execs child process of `dump1090 --net`
+2. main process periodically (50ms?) queries server for JSON data
+
+The reader implements caching; cached data only changes when the position and altitude of the aircraft changes.
+The protobuf encoding of data is not yet implemented. I'll have that done tomorrow. Once that is done, I'll
+begin work on a WebUSB visualisation interface.
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
