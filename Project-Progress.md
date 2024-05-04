@@ -100,8 +100,79 @@ described two days ago:
 2. main process periodically (50ms?) queries server for JSON data
 
 The reader implements caching; cached data only changes when the position and altitude of the aircraft changes.
-The protobuf encoding of data is not yet implemented. I'll have that done tomorrow. Once that is done, I'll
-begin work on a WebUSB visualisation interface.
+The protobuf encoding of data is not yet implemented. I'll try have that done tomorrow.
+
+### WebUSB Data Visualisation (Sam)
+I've been digging into the Zephyr WebUSB sample to figure out what changes I need to make. The driver level stuff shouldn't
+need modification, as the sample works perfectly on my computer.
+
+The sample implementation is a modified USB CDC-ACM, i.e. get data, echo data. The chain of read and writes kicks off below:
+```c
+static void webusb_dev_status_cb(struct usb_cfg_data *cfg,
+				 enum usb_dc_status_code status,
+				 const uint8_t *param)
+{
+	...
+
+	/* Check the USB status and do needed action if required */
+	switch (status) {
+        ...
+	case USB_DC_CONFIGURED:
+		LOG_DBG("USB device configured");
+		webusb_read_cb(cfg->endpoint[WEBUSB_OUT_EP_IDX].ep_addr,
+			       0, cfg);
+		break;
+        ...
+}
+```
+As soon as the USB device is configured, we trigger the `webusb_read_cb` function. This function has endpoint, size and priv.
+```c
+static void webusb_read_cb(uint8_t ep, int size, void *priv)
+{
+	struct usb_cfg_data *cfg = priv;
+
+	LOG_DBG("cfg %p ep %x size %u", cfg, ep, size);
+
+	if (size <= 0) {
+		goto done;
+	}
+
+	usb_transfer(cfg->endpoint[WEBUSB_IN_EP_IDX].ep_addr, rx_buf, size,
+		     USB_TRANS_WRITE, webusb_write_cb, cfg);
+done:
+	usb_transfer(ep, rx_buf, sizeof(rx_buf), USB_TRANS_READ,
+		     webusb_read_cb, cfg);
+}
+```
+
+If the size of the read is non-zero, we execute a `usb_transfer` of type write to echo back the data. Then,
+we start the cycle again by calling `usb_transfer` of type read.  Nothing too complex here. It's important
+to remember that the `usb_*_cb` functions are asynchronous.
+
+For my implementation, it's a matter of integrating this with a HCI message system. The NRF base is
+going to receive HCI message from two endpoints, the PC and the Pi. I need to think of a good way
+to handle this.
+- the connection to the Pi is primarily Pi->NRF, with the NRF just responding with ACKs
+- the connection to the PC is primarily NRF->PC, with the PC just responding with ACKs
+
+The first thing that comes to mind is a topic based Mailbox implementation. Similar to my AHU.
+1. NRF receives UART messages from the Pi.
+2. NRF processes HCI message into structs and fwds to a main thread.
+  a. if message is well formed, send back an ACK and goto 3.
+  b. else send NACK and stop
+3. NRF main thread actions the new message.
+
+It might need to be more robust to handle multiple data endpoints.
+
+For the PC NRF link we can use a `usb_transfer` write based implementation, where the write callback
+does a `usb_transfer` of type read, and the read callback processes the ACK or forwards the response to the main HCI
+thread for processing there.
+
+Each NRF->PC transfer should trigger a write `usb_transfer`, but it should only occur according to some synchronisation
+rules, using some kind of Lock or Semaphore; only send a message if the last ACK was received.
+
+Shouldn't be super tricky, just a matter of getting the synchronisation working, and having a well-structured HCI thread
+which handles communication. I can adapt my DMA UART driver as a starting point.
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
