@@ -157,9 +157,8 @@ to handle this.
 
 The first thing that comes to mind is a topic based Mailbox implementation. Similar to my AHU.
 1. NRF receives UART messages from the Pi.
-2. NRF processes HCI message into structs and fwds to a main thread.
-  a. if message is well formed, send back an ACK and goto 3.
-  b. else send NACK and stop
+2. NRF processes HCI message into structs and fwds to a main thread. if message is well formed, send back an ACK
+   and continue. else send NACK and stop
 3. NRF main thread actions the new message.
 
 It might need to be more robust to handle multiple data endpoints.
