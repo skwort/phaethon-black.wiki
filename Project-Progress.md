@@ -173,6 +173,24 @@ rules, using some kind of Lock or Semaphore; only send a message if the last ACK
 Shouldn't be super tricky, just a matter of getting the synchronisation working, and having a well-structured HCI thread
 which handles communication. I can adapt my DMA UART driver as a starting point.
 
+## 05/05/2024
+### Device Link Transfer Protocol (Sam)
+I developed a data agnostic protocol and Python library based on the CSSE4011 HCI protocol. This kind of serialisation tool is
+something I use quite a lot, at uni and personally, so I tried to formalise the implementation in a meaningful and reusable
+manner.
+
+What resulted was transfer API for interfacing devices using any backend--currently only serial backends are supported.
+The DLT interface is data agnostic, meaning that users of the library need to write their own parsing code for validating
+and invalidating data.
+
+I've called the Python module Device Link Transfer (DLT). I wrote unit tests to validate the implementation.
+There are some quirks, but I'm planning on ironing those out later; my ultimate goal is to make it `pip`
+package that I can install on any machine I use.
+
+### Protobuf Spec (Sam)
+I worked on the protobuf spec for the NRF->Pi link. It's pretty straightforward, just ADSBData, and Acknowledge for
+now. I can add IMUData messages later.
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
