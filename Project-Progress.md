@@ -191,6 +191,24 @@ package that I can install on any machine I use.
 I worked on the protobuf spec for the NRF->Pi link. It's pretty straightforward, just ADSBData, and Acknowledge for
 now. I can add IMUData messages later.
 
+## 06/05/2024
+### DLT API C Implementation (Sam)
+I spent some time working on my DLT implementation for Zephyr. I ran into some hiccups related to mailbox message transfer.
+Specifically, when using the async mailbox send API, the user needs to provide a buffer. The message with contain junk
+when received otherwise--by the time the kernel takes over to handle message transfer, the pointer to the data defined
+in a function scope is invalid.
+
+I ended up changing the structure of the API a little bit so that it supports a one-to-many mapping between a Device and Links.
+Links are basically endpoints that transfer data in and out of the system, while a Device generate and processes data.
+There's a lot of good documentation in the README.
+
+### DLT UART Endpoint (Sam)
+I adapted my HCI DMA driver from the pracs to support the new API.
+
+## 07/05/2024
+### DLT (Sam)
+Finally ironed out all the bugs in the DLT driver. I'll commit it to the repo today, so that I can move onto WebUSB.
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
