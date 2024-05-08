@@ -217,7 +217,8 @@ NRFDK's main thread via the DLT interface. Packets are then decoded using `nanop
 There were some challenges related to string handling initially, but I discovered that you can circumvent these by
 specifying a maximum size for string types in a `nanopb` options file.
 
-I also integrated the Thingy52 and NRFDK link with my DLT protocol.
+I also integrated the Thingy52 and NRFDK so pitch roll and yaw data can now be received in the main thread. I didn't
+use my DLT for this as data is not shared between Thingy52 and NRFDK using the DLT protocol. I used a message queue.
 
 Now that we are receiving data, we can setup some internal state variables, i.e. a list to track the planes and
 struct to record the current `compass` pitch, roll and yaw values
