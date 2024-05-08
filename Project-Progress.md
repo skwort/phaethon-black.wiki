@@ -210,6 +210,7 @@ I adapted my HCI DMA driver from the pracs to support the new API.
 Finally ironed out all the bugs in the DLT driver.
 
 ## 08/05/2024
+### NRFDK and Pi integration (Sam)
 Today I integrated the Pi adsb_reader with the nrfdk board. ADS-B packets are now received via UART and sent to the
 NRFDK's main thread via the DLT interface. Packets are then decoded using `nanopb`.
 
