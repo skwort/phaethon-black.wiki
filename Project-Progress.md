@@ -228,10 +228,10 @@ I've investigated some algorithms for filter our ADS-B Packet list based on our 
 a good overview of the spherical geometry and calculation involved.
 
 Since we plan on displaying the final results on a map, I think it makes the most sense to do a Rhumb line method. A Rhumb line
-is a path of constant bearing on a Mercator projection. The required algorithm is:
+is a path of constant bearing on a Mercator projection. For latitudes and longitudes in radians, the required algorithm is:
 
 1. Calculate the 'projected' latitude difference (Δψ):
-   - Let φ1 and φ2 be the latitudes of the two points.
+   - Let φ1 and φ2 be the latitudes of the two points
    - Calculate Δψ using the formula:
      Δψ = ln( tan(π/4 + φ2/2) / tan(π/4 + φ1/2) )
 
