@@ -223,6 +223,28 @@ use my DLT for this as data is not shared between Thingy52 and NRFDK using the D
 Now that we are receiving data, we can setup some internal state variables, i.e. a list to track the planes and
 struct to record the current `compass` pitch, roll and yaw values
 
+### ADS-B Packet Filtering (Sam)
+I've investigated some algorithms for filter our ADS-B Packet list based on our current position and bearing. [This site][5] gives
+a good overview of the spherical geometry and calculation involved.
+
+Since we plan on displaying the final results on a map, I think it makes the most sense to do a Rhumb line method. A Rhumb line
+is a path of constant bearing on a Mercator projection. The required algorithm is:
+
+1. Calculate the 'projected' latitude difference (Δψ):
+   - Let φ1 and φ2 be the latitudes of the two points.
+   - Calculate Δψ using the formula:
+     Δψ = ln( tan(π/4 + φ2/2) / tan(π/4 + φ1/2) )
+
+2. Adjust the difference in longitudes (Δλ):
+   - If the absolute value of Δλ is greater than π (180 degrees):
+     - If Δλ is positive, set Δλ to -(2π - Δλ).
+     - If Δλ is negative, set Δλ to (2π + Δλ).
+
+3. Calculate the bearing (brng):
+   - Use the atan2 function to calculate the angle between Δλ and Δψ.
+   - Convert the result from radians to degrees:
+     brng = atan2(Δλ, Δψ) * 180/π
+
 ### NRFDK -> M5Core2 BLE Link Research (Flynn)
 Briefly shopping around for options to link the NRFDK and the M5Core2, including NimBLE which runs off arduino, or GATT which is more native to zephyr (which is what will be implemented on the M5), work in progress and research / examples will be logged accordingly ...
 
@@ -230,3 +252,4 @@ Briefly shopping around for options to link the NRFDK and the M5Core2, including
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
 [4]:https://docs.zephyrproject.org/latest/samples/subsys/usb/webusb/README.html
+[5]:https://www.movable-type.co.uk/scripts/latlong.html
