@@ -207,7 +207,19 @@ I adapted my HCI DMA driver from the pracs to support the new API.
 
 ## 07/05/2024
 ### DLT (Sam)
-Finally ironed out all the bugs in the DLT driver. I'll commit it to the repo today, so that I can move onto WebUSB.
+Finally ironed out all the bugs in the DLT driver.
+
+## 08/05/2024
+Today I integrated the Pi adsb_reader with the nrfdk board. ADS-B packets are now received via UART and sent to the
+NRFDK's main thread via the DLT interface. Packets are then decoded using `nanopb`.
+
+There were some challenges related to string handling initially, but I discovered that you can circumvent these by
+specifying a maximum size for string types in a `nanopb` options file.
+
+I also integrated the Thingy52 and NRFDK link with my DLT protocol.
+
+Now that we are receiving data, we can setup some internal state variables, i.e. a list to track the planes and
+struct to record the current `compass` pitch, roll and yaw values
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
