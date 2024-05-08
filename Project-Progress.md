@@ -223,6 +223,9 @@ use my DLT for this as data is not shared between Thingy52 and NRFDK using the D
 Now that we are receiving data, we can setup some internal state variables, i.e. a list to track the planes and
 struct to record the current `compass` pitch, roll and yaw values
 
+### NRFDK -> M5Core2 BLE Link Research (Flynn)
+Briefly shopping around for options to link the NRFDK and the M5Core2, including NimBLE which runs off arduino, or GATT which is more native to zephyr (which is what will be implemented on the M5), work in progress and research / examples will be logged accordingly ...
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
