@@ -248,6 +248,10 @@ is a path of constant bearing on a Mercator projection. For latitudes and longit
 ### NRFDK -> M5Core2 BLE Link Research (Flynn)
 Briefly shopping around for options to link the NRFDK and the M5Core2, including NimBLE which runs off arduino, or GATT which is more native to zephyr (which is what will be implemented on the M5), work in progress and research / examples will be logged accordingly ...
 
+## 09/05/2024
+### Establishing i2c Interface with SparkFun TitanX1 GPS Module (Flynn)
+Have successfully made initial i2c connection with the module, being able to write dummy value to the i2c address, am now attempting to read meaninful values - getting stuck with NACK returns from the module (as seen through logic analyser). At a large scale the goal is to provided thread compatible interface functions which read from module and place GPS values (lat and long) in a MessageQueue to the main base node thread.
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
