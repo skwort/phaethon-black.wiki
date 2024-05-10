@@ -252,6 +252,10 @@ Briefly shopping around for options to link the NRFDK and the M5Core2, including
 ### Establishing i2c Interface with SparkFun TitanX1 GPS Module (Flynn)
 Have successfully made initial i2c connection with the module, being able to write dummy value to the i2c address, am now attempting to read meaninful values - getting stuck with NACK returns from the module (as seen through logic analyser). At a large scale the goal is to provided thread compatible interface functions which read from module and place GPS values (lat and long) in a MessageQueue to the main base node thread.
 
+## 10/05/2024
+### Parsing NMEA Sentences from SparkFun TitanX1 GPS Module (Flynn)
+Successfully been communicating with the GPS module via i2c protocol (including reading), accessing the tx buffer on the TitanX1. The 255 byte packets implement a range of NMEA sentence protocol including GNGGA, GPGSA, GLGSA, GNRMC, GNVTG - these configurations all refer to different/combinations of positioning systems such as GPS, Glonass, Beido, etc. I will aim to utilise specifically GNRMC (reccomended minimum specific GNSS data), due to its lightweight and reduced nature. This task must is providing harder than originally thought, one must imagine sisyphus happy ... 
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
