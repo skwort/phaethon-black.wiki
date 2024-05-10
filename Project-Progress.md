@@ -254,7 +254,10 @@ Have successfully made initial i2c connection with the module, being able to wri
 
 ## 10/05/2024
 ### Parsing NMEA Sentences from SparkFun TitanX1 GPS Module (Flynn)
-Successfully been communicating with the GPS module via i2c protocol (including reading), accessing the tx buffer on the TitanX1. The 255 byte packets implement a range of NMEA sentence protocol including GNGGA, GPGSA, GLGSA, GNRMC, GNVTG - these configurations all refer to different/combinations of positioning systems such as GPS, Glonass, Beido, etc. I will aim to utilise specifically GNRMC (reccomended minimum specific GNSS data), due to its lightweight and reduced nature. This task must is providing harder than originally thought, one must imagine sisyphus happy ... 
+Successfully been communicating with the GPS module via i2c protocol from the Nucleo_l496zg Board (including reading), accessing the tx buffer on the TitanX1. The 255 byte packets implement a range of NMEA sentence protocol including GNGGA, GPGSA, GLGSA, GNRMC, GNVTG - these configurations all refer to different/combinations of positioning systems such as GPS, Glonass, Beido, etc. I will aim to utilise specifically GNRMC (reccomended minimum specific GNSS data), due to its lightweight and reduced nature. This task must is providing harder than originally thought, one must imagine sisyphus happy ... 
+
+### Transition to nrf52840_dk Interfacing for GPS Module (Flynn)
+Taking longer than anticipated, reading over bare NMEA packets and working on parsing.
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
