@@ -259,6 +259,12 @@ Successfully been communicating with the GPS module via i2c protocol from the Nu
 ### Transition to nrf52840_dk Interfacing for GPS Module (Flynn)
 Taking longer than anticipated, reading over bare NMEA packets and working on parsing.
 
+## 12/05/2024
+### GPS Interface Testing / Deveoplement with nrfDK (Flynn)
+Was able to commence reading from the TitanX1 module with updated i2c structuring tailored specifically to the nrfDK board, need to now implement structure / formatting according to this spec sheet, it seems that this implementation will need to be a customised interface.
+https://cdn.sparkfun.com/assets/parts/1/2/2/8/0/GTOP_NMEA_over_I2C_Application_Note.pdf
+
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
