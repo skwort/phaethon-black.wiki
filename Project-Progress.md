@@ -264,6 +264,21 @@ Taking longer than anticipated, reading over bare NMEA packets and working on pa
 Was able to commence reading from the TitanX1 module with updated i2c structuring tailored specifically to the nrfDK board, need to now implement structure / formatting according to this spec sheet, it seems that this implementation will need to be a customised interface.
 https://cdn.sparkfun.com/assets/parts/1/2/2/8/0/GTOP_NMEA_over_I2C_Application_Note.pdf
 
+Successfully reading packets in to file and viewing on screen as seen below, however, the GPS module is not actually picking up any meaningful lat / long values. It could be something to do with needing to configure the actual chip with PMTR packets, will explore provided titan X1 manufacuturer documentation.
+
+```
+[00:02:53.475,036] <inf> gps_module: GPS data processed successfully.
+GPS Data: M,,M,,*53
+$GPGSA,A,1,,,,,,,,,,,,,,,*1E
+$GLGSA,A,1,,,,,,,,,,,,,,,*02
+$GNRMC,005259.086,V,,,,,0.00,0.00,120524,,,N*56
+$GNVTG,0.00,T,,M,0.00,N,0.00,K,N*2C
+$GNGGA,005300.086,,,,,0,0,,,M,,M,,*5E
+$GPGSA,A,1,,,,,,,,,,,,,,,*1E
+$GLGSA,A,1,,,,,,,,,,,,,,,*02
+
+```
+
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
