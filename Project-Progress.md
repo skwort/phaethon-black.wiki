@@ -279,6 +279,18 @@ $GLGSA,A,1,,,,,,,,,,,,,,,*02
 
 ```
 
+## 13/05/2024
+### Configuring TitanX1 Chip with PMTK Packets (Flynn)
+Performed cold reset on chip through a cold restart, this has enabled the 'GPGSV' string to not be empty, allowing visualisation of how many satellites the receiver can observe:
+
+```
+$GPGSV,3,1,12,31,78,099,,21,51,307,,02,51,280,,28,47,136,*77
+$GPGSV,3,2,12,03,30,218,,26,28,048,15,04,24,266,,32,17,121,*73
+$GPGSV,3,3,12,10,16,063
+[01:48:15.045,593] <inf> gps_module: GPS data processed successfully.
+GPS Data: ,,16,09,017,,25,02,137,,193,,,*7A
+```
+I now need to figure out the PMTK packet to configure a fix and then parse the 'GNRMC' packets.
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
