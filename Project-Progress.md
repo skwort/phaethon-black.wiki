@@ -299,7 +299,7 @@ After hours of configurations and manipulations, it was necessary to configure t
 $GNRMC,234042.000,A,2729.7905,S,15259.7095,E,1.00,262.90,120524,,,A*64
 
 ```
-This is accurate and represents my location in St Lucia. 
+This is accurate and represents my location in St Lucia. NOTE - the status of the GPS lock is positive if the PPS LED blinks blue.
 
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
