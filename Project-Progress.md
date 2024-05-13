@@ -292,6 +292,16 @@ GPS Data: ,,16,09,017,,25,02,137,,193,,,*7A
 ```
 I now need to figure out the PMTK packet to configure a fix and then parse the 'GNRMC' packets.
 
+### FINALLY a TitanX1 Lat / Long Read (Flynn)
+After hours of configurations and manipulations, it was necessary to configure the TitanX1 module to use the onboard antenna through a PMTK packet, furthermore, after 'viewing' satellites as seen in the section above, it was necessary to move outside to clear patch of sky where the module could obtain a lock. Below shows a `GNRMC` packet (reccommended minimum data)
+
+```
+$GNRMC,234042.000,A,2729.7905,S,15259.7095,E,1.00,262.90,120524,,,A*64
+
+```
+This is accurate and represents my location in St Lucia. 
+
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
