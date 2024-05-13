@@ -301,6 +301,9 @@ $GNRMC,234042.000,A,2729.7905,S,15259.7095,E,1.00,262.90,120524,,,A*64
 ```
 This is accurate and represents my location in St Lucia. NOTE - the status of the GPS lock is positive if the PPS LED blinks blue.
 
+### Completion of GPS Interface Driver Files (Flynn)
+Completed threadable implementation of GPS periphery, essentially a thread which polls the TitanX1 and then parses the NMEA sentence, before packaging and sending the relevant data (satellite lock status, latitude, longitude) through to the control thread via a message queue. This has been git pushed as `base_gps.h` & `base_gps.c`.
+
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
