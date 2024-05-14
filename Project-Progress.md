@@ -304,6 +304,9 @@ This is accurate and represents my location in St Lucia. NOTE - the status of th
 ### Completion of GPS Interface Driver Files (Flynn)
 Completed threadable implementation of GPS periphery, essentially a thread which polls the TitanX1 and then parses the NMEA sentence, before packaging and sending the relevant data (satellite lock status, latitude, longitude) through to the control thread via a message queue. This has been git pushed as `base_gps.h` & `base_gps.c`.
 
+## 14/05/2024
+### Completion of Back End Testing and Sensor Integration (Flynn & Sam)
+All the back end sensing and fusion was tested and completed, the GPS module was well integrated with the magnetometer, and ADSB packets were well read in. Now I just need to identify the raspberry pi IO pins. Also need to initialise communication via Bluetooth NUS between the m5stack core 2 and nrfDK, this will emulate UART protobuf tranmsission, allowing meaninful data samples to be visualised.
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
