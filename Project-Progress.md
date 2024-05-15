@@ -308,6 +308,12 @@ Completed threadable implementation of GPS periphery, essentially a thread which
 ### Completion of Back End Testing and Sensor Integration (Flynn & Sam)
 All the back end sensing and fusion was tested and completed, the GPS module was well integrated with the magnetometer, and ADSB packets were well read in. Now I just need to identify the raspberry pi IO pins. Also need to initialise communication via Bluetooth NUS between the m5stack core 2 and nrfDK, this will emulate UART protobuf tranmsission, allowing meaninful data samples to be visualised.
 
+## 15/05/2024
+### nrfDK -> m5stack core2 Link Initiation (Flynn)
+
+Working on providing a link between nrf and m5 through nordic uart service (NUS), which is an instance of GATT service, have been successful in connecting the devices, need to work through protocol to actually communicate meaningful data.
+
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
