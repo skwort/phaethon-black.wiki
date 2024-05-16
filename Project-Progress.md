@@ -313,6 +313,10 @@ All the back end sensing and fusion was tested and completed, the GPS module was
 
 Working on providing a link between nrf and m5 through nordic uart service (NUS), which is an instance of GATT service, have been successful in connecting the devices, need to work through protocol to actually communicate meaningful data.
 
+## 15/05/2024
+### nrfDK -> m5stack core2 NUS Configuration (Flynn)
+Have successfully discovered NUS service, through a GATT discovery callback, working through some bugs in code and then should be good.
+
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
