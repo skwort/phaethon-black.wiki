@@ -317,6 +317,8 @@ Working on providing a link between nrf and m5 through nordic uart service (NUS)
 ### nrfDK -> m5stack core2 NUS Configuration (Flynn)
 Have successfully discovered NUS service, through a GATT discovery callback, working through some bugs in code and then should be good.
 
+### nrfDK -> m5stack core2 Front End Display Configuration(Flynn)
+Setting up the display to represent the BLE received data from the base node. Will be a simple front end reflecting the proof of concept nature of the project. Using the LVGL library, and screen GPIO, can toggle between displays of planes.
 
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
