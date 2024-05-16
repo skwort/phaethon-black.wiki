@@ -320,6 +320,13 @@ Have successfully discovered NUS service, through a GATT discovery callback, wor
 ### nrfDK -> m5stack core2 Front End Display Configuration(Flynn)
 Setting up the display to represent the BLE received data from the base node. Will be a simple front end reflecting the proof of concept nature of the project. Using the LVGL library, and screen GPIO, can toggle between displays of planes.
 
+## 16/05/2024
+### NRFDK and M5Core2 Link (Sam)
+Investigated the issues Flynn was having with the NUS link implementation and developed a
+working solution (see nus-sam branch). Now we need to integrate with DLT and write the NRFDK
+peripheral service.
+
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
