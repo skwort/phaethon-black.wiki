@@ -1,6 +1,7 @@
 ## System Block Diagram
 The figure below shoes a basic hardware system overview.
-![Page2](https://github.com/skwort/phaethon-black/assets/125840688/db7eb244-9fd1-45ad-b4af-a1fd948a0d29)
+
+![4011projBlock](https://github.com/skwort/phaethon-black/assets/125840688/a4f2c6bb-1bd5-4df8-9fb5-de7a276d5da6)
 
 
 ## Message Protocol Diagram
