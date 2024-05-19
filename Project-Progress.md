@@ -330,6 +330,10 @@ peripheral service.
 ### M5Core2 Display (Flynn)
 Using Sams DLT API able to streamline the data fetch process over NUS from the nrf base node, ADSB_data structs are then stored as nodes in linked lists which can be toggled between using `prev_plane` and `next_plane` buttons (configured with interrupt callbacks).
 
+## 19/05/2024
+### Final Testing and Implementation (Sam and Flynn)
+Ran into some issues with M5 stack core 2 RAM overflow, circumvented problem through using generic LCD display with testing nrfDK board.
+
 [1]:https://github.com/kriswiner/MPU9250/tree/master
 [2]:https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/peripheral_ht
 [3]:https://github.com/sparkfun/SparkFun_I2C_GPS_Arduino_Library/tree/master
